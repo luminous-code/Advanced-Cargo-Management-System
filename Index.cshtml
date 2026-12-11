@@ -1,0 +1,88 @@
+﻿
+
+@{
+    ViewBag.Title = "Kargo Ücret Hesaplama";
+}
+
+<div class="container">
+    <h2>Kargo Ücret Hesaplama</h2>
+
+    <p>Kargonuzun ölçülerini girerek gönderim ücretini hesaplayabilirsiniz.</p>
+
+    @using (Html.BeginForm("Index", "CargoCalculation", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            <label>Çıkış Şubesi</label>
+            @Html.DropDownList("originBranch",
+                     (System.Collections.Generic.IEnumerable<System.Web.Mvc.SelectListItem>)ViewBag.Branches,
+                     "Çıkış şubesi seçiniz",
+                     new { @class = "form-control" })
+            @Html.ValidationMessage("originBranch", "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <label>Varış Şubesi</label>
+            @Html.DropDownList("destinationBranch",
+                     (System.Collections.Generic.IEnumerable<System.Web.Mvc.SelectListItem>)ViewBag.Branches,
+                     "Varış şubesi seçiniz",
+                     new { @class = "form-control" })
+            @Html.ValidationMessage("destinationBranch", "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <label>Uzunluk (cm)</label>
+            @Html.TextBox("lengthCm", null, new { @class = "form-control", type = "number", min = "0.01", step = "any" })
+            @Html.ValidationMessage("lengthCm", "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <label>Genişlik (cm)</label>
+            @Html.TextBox("widthCm", null, new { @class = "form-control", type = "number", min = "0.01", step = "any" })
+            @Html.ValidationMessage("widthCm", "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <label>Yükseklik (cm)</label>
+            @Html.TextBox("heightCm", null, new { @class = "form-control", type = "number", min = "0.01", step = "any" })
+            @Html.ValidationMessage("heightCm", "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <label>Gerçek Ağırlık (kg)</label>
+            @Html.TextBox("actualWeightKg", null, new { @class = "form-control", type = "number", min = "0.01", step = "any" })
+            @Html.ValidationMessage("actualWeightKg", "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        <button type="submit" class="btn btn-primary">
+            Kargo Ücretini Hesapla
+        </button>
+    }
+
+    @if (ViewBag.TotalPrice != null)
+    {
+        <div class="alert alert-success" style="margin-top:20px;">
+            <h3>Hesaplama Sonucu</h3>
+
+            <p>Çıkış Şubesi: <strong>@ViewBag.OriginBranch</strong></p>
+            <p>Varış Şubesi: <strong>@ViewBag.DestinationBranch</strong></p>
+            <p>Mesafe: <strong>@ViewBag.DistanceKm km</strong></p>
+            <p>Desi: <strong>@ViewBag.Desi</strong></p>
+
+            <p>
+                Ücretlendirilecek Ağırlık:
+                <strong>@ViewBag.ChargeableWeight kg</strong>
+            </p>
+
+            <h4>
+                Toplam Kargo Ücreti:
+                <strong>@String.Format("{0:N2}", ViewBag.TotalPrice) TL</strong>
+            </h4>
+        </div>
+    }
+</div>
